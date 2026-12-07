@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — pre-token protocols ranked by implied launch value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div>
+      <h1>TOKEN LAUNCH RADAR</h1>
+      <p>Protocols that record no token yet, ranked by what a launch would plausibly be worth — and how to farm each one.</p>
+    </div>
+  </div>
+  <div class="snapshot" id="snapshotMeta"></div>
+</header>
+
+<section class="kpis" id="kpis"></section>
+
+<section class="controls" aria-label="Board filters">
+  <label class="search">Search
+    <input id="q" type="search" placeholder="Protocol, slug or chain…" autocomplete="off">
+  </label>
+  <label>Category <select id="fCategory"></select></label>
+  <label>Chain <select id="fChain"></select></label>
+  <label>TVL band
+    <select id="fBand">
+      <option value="all">All TVL</option>
+      <option value="mega">≥ $500M</option>
+      <option value="large">$100M – $500M</option>
+      <option value="mid">$50M – $100M (watchlist floor)</option>
+      <option value="early">&lt; $50M (early radar)</option>
+    </select>
+  </label>
+  <label>Tier
+    <select id="fTier">
+      <option value="all">All tiers</option><option value="S">S · top 10</option>
+      <option value="A">A · 11–40</option><option value="B">B · 41–100</option><option value="C">C · 101+</option>
+    </select>
+  </label>
+  <label class="check"><input id="fWatch" type="checkbox"> Watchlist only</label>
+  <button id="reset" type="button">Reset</button>
+  <div class="count" id="count"></div>
+</section>
+
+<main class="layout">
+  <section class="board panel">
+    <div class="panel-head">
+      <h2>Implied launch value board</h2>
+      <span class="hint">Click a row for thesis, risks &amp; farm plan · click a header to sort</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr id="headRow"></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <div class="empty" id="empty" hidden>No protocol matches these filters. Loosen the band or clear the search.</div>
+    </div>
+    <div class="method" id="method"></div>
+  </section>
+  <aside class="detail panel" id="detail" aria-live="polite"></aside>
+</main>
+
+<footer>
+  Estimates, not promises: implied value = TVL × category peer mcap/TVL multiple (median of token-bearing
+  protocols in the same sealed snapshot, winsorized and shrunk toward the global median) × momentum, age,
+  chain-breadth and category-tokenization adjustments. “Records no token” is DefiLlama's record, not proof
+  none exists. No airdrop is promised by anyone; farm only where the underlying activity is worth it alone.
+</footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
